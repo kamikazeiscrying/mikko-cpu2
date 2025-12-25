@@ -1,0 +1,121 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
+| Date         : Thu Jan  9 20:33:00 2025
+| Host         : DESKTOP-SJL0K43 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file MYCPU_control_sets_placed.rpt
+| Design       : MYCPU
+| Device       : xc7a35t
+------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    43 |
+|    Minimum number of control sets                        |    43 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    39 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    43 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |     2 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    40 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |             359 |          168 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |             489 |          248 |
+| Yes          | No                    | No                     |              38 |           10 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             403 |          152 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++------------------------------------+-------------------------------------------+---------------------------------+------------------+----------------+
+|            Clock Signal            |               Enable Signal               |         Set/Reset Signal        | Slice Load Count | Bel Load Count |
++------------------------------------+-------------------------------------------+---------------------------------+------------------+----------------+
+|  clk_IBUF_BUFG                     | CPU0/DIV0/cnt[5]_i_1_n_10                 |                                 |                2 |              6 |
+|  CPU0/top_led_dynamic1/regN_reg[0] |                                           |                                 |                2 |              8 |
+|  CPU0/top_led_dynamic2/regN_reg[0] |                                           |                                 |                2 |              8 |
+|  clk_IBUF_BUFG                     |                                           |                                 |                8 |             19 |
+|  clk_IBUF_BUFG                     | CPU0/ID_EX0/FSM_sequential_state_reg[0]   | CPU0/DIV0/dividend[31]_i_1_n_10 |               16 |             31 |
+|  CPU0/MEM_WB0/wb_wd_reg[4]_0[0]    |                                           |                                 |               14 |             32 |
+|  CPU0/EX_MEM0/E[0]                 |                                           | rst_IBUF                        |               16 |             32 |
+|  n_8_2704_BUFG                     |                                           |                                 |               13 |             32 |
+|  n_9_2702_BUFG                     |                                           |                                 |               15 |             32 |
+|  n_4_2705_BUFG                     |                                           |                                 |               29 |             32 |
+|  n_5_2706_BUFG                     |                                           |                                 |               15 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/ID_EX0/FSM_sequential_state_reg[0]_0 | CPU0/DIV0/dividend[64]_i_1_n_10 |                9 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_4       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_5       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_7       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_8       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[11]_1       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[11]_3       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_2       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_0       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[11]_2       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[11]_4       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_3       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_6       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_12      |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_11      |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_1       |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/EX_MEM0/mem_mem_addr_reg[10]_13      |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/DIV0/divisor[31]_i_1_n_10            |                                 |                8 |             32 |
+|  clk_IBUF_BUFG                     | CPU0/ID_EX0/p_0_in                        | CPU0/PC0/clear                  |                9 |             32 |
+|  n_7_2701_BUFG                     |                                           |                                 |               15 |             32 |
+|  n_2_2920_BUFG                     |                                           | rst_IBUF                        |               24 |             32 |
+|  n_6_2707_BUFG                     |                                           |                                 |               15 |             32 |
+|  n_3_2918_BUFG                     |                                           | rst_IBUF                        |               14 |             32 |
+|  clk_real_IBUF_BUFG                |                                           |                                 |               10 |             36 |
+|  clk_IBUF_BUFG                     | CPU0/ID_EX0/p_0_in                        | rst_IBUF                        |               16 |             56 |
+|  clk_IBUF_BUFG                     | CPU0/MEM_WB0/E[0]                         | rst_IBUF                        |               41 |             64 |
+|  n_1_1077_BUFG                     |                                           |                                 |               30 |             64 |
+|  clk_IBUF_BUFG                     | CPU0/DIV0/result_o[63]_i_1_n_10           | rst_IBUF                        |               15 |             65 |
+|  n_0_991_BUFG                      |                                           | rst_IBUF                        |               34 |             66 |
+|  clk_IBUF_BUFG                     | CPU0/ID_EX0/p_0_in                        | CPU0/DIV0/SR[0]                 |               46 |            123 |
+|  clk_IBUF_BUFG                     |                                           | CPU0/DIV0/rst                   |               93 |            154 |
+|  clk_IBUF_BUFG                     |                                           | rst_IBUF                        |               67 |            173 |
++------------------------------------+-------------------------------------------+---------------------------------+------------------+----------------+
+
+
